@@ -59,6 +59,9 @@ export async function POST(request: Request) {
       apiKey: process.env.GEMINI_API_KEY,
     });
 
+    const startTime = Date.now();
+    console.log("Starting Gemini request:", startTime);
+
     const stream = await ai.interactions.create({
 
       model: "gemini-3.8-flash",
@@ -77,11 +80,11 @@ export async function POST(request: Request) {
 
         try {
           for await (const event of stream) {
-            console.log(
-              new Date().toLocaleTimeString(),
-              "Gemini event:",
+             console.log(
+              `Elapsed: ${Date.now() - startTime}ms`,
+              "Event:",
               event.event_type
-            );
+             );
             if (
               event.event_type === "step.delta" &&
               event.delta.type === "text"
