@@ -1,36 +1,172 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ✉️ MailMate
 
-## Getting Started
+### Your AI-powered email writing assistant.
 
-First, run the development server:
+MailMate helps you write better emails with less effort. Whether you're applying for an internship, responding to a professional email, or simply improving a draft, MailMate helps you communicate clearly, confidently, and professionally.
+
+---
+
+## 💡 About the Project
+
+Writing a good email isn't always easy. Finding the right words, maintaining a professional tone, and making sure your message is clear can take more time than expected.
+
+**MailMate** is an AI-powered email assistant designed to simplify this process.
+
+It uses Google's Gemini AI to transform rough email drafts into polished messages and help users compose appropriate replies.
+
+The goal is simple: spend less time worrying about how to write an email and more time focusing on what you want to communicate.
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 📝 Polish Email | Improve grammar, clarity, sentence structure, and professionalism. |
+| 💬 Generate Reply | Create an appropriate response to an incoming email. |
+| ✂️ Shorten Email | Make lengthy emails concise while preserving important information. |
+| 🎨 Tone Selection | Adjust the writing style to suit your communication needs. |
+| ⚡ AI Generation | Generate email content using Google's Gemini API. |
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 14 | Application framework |
+| React.js | User interface |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Styling |
+| Node.js | JavaScript runtime |
+| Google Gemini API | AI-powered email generation |
+| Google Gen AI SDK | Gemini API integration |
+
+## 🏗️ Project Structure
+
+```text
+MailMate/
+│
+├── src/
+│   └── app/
+│       ├── api/
+│       │   └── generate/
+│       │       └── route.ts
+│       │
+│       ├── page.tsx
+│       ├── layout.tsx
+│       └── globals.css
+│
+├── public/
+│
+├── .env.local
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── tailwind.config.ts
+├── tsconfig.json
+└── README.md
+```
+
+## 🚀 Getting Started
+
+Follow these steps to run MailMate locally.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/zoharafatima/MailMate.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd MailMate
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure the Gemini API
+
+MailMate requires a Gemini API key.
+
+- Get an API key from [Google AI Studio](https://aistudio.google.com/apikey).
+- Create a `.env.local` file in the project root.
+- Add the following environment variable:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+**Important:** Never commit your API key or share your `.env.local` file publicly.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You're ready to use MailMate!
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🔄 How It Works
 
-## Learn More
+MailMate follows a simple request-and-response architecture:
 
-To learn more about Next.js, take a look at the following resources:
+```text
+       User
+        |
+        v
+  MailMate Interface
+        |
+        v
+   Next.js API Route
+        |
+        v
+    Gemini API
+        |
+        v
+  AI-generated Email
+        |
+        v
+   Display Result
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The frontend sends the email content, selected action, and preferred tone to a Next.js API route.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The API route processes the request using Google's Gemini model and returns the generated email to the interface.
 
-## Deploy on Vercel
+## 🗺️ Development Roadmap
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+MailMate is an actively developing project.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [x] Initial application setup
+- [x] Email polishing
+- [x] AI-generated replies
+- [x] Email shortening
+- [x] Tone selection
+- [x] Gemini API integration
+- [ ] Reliable streaming responses
+- [ ] Improved error handling and retry mechanisms
+- [ ] Copy-to-clipboard functionality
+- [ ] Chrome extension integration
+- [ ] Gmail integration
+
+## 🔮 Vision
+
+MailMate aims to become a convenient AI writing companion that makes professional email communication easier and more accessible.
+
+The long-term vision is to bring intelligent email assistance closer to where people actually write and manage their emails.
+
+## 👩‍💻 Author
+
+**Zohara Fathima**
+
+Computer Science Student | Developer
+
+[GitHub](https://github.com/zoharafatima)
+
+---
+
+*Built with curiosity, code, and a little help from AI. 💜*
