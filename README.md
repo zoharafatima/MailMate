@@ -1,70 +1,30 @@
-# ✉️ MailMate
+# MailMate ✉️
 
-### Your AI-powered email writing assistant.
+### Your AI-powered assistant for better email communication.
 
-MailMate helps you write better emails with less effort. Whether you're applying for an internship, responding to a professional email, or simply improving a draft, MailMate helps you communicate clearly, confidently, and professionally.
-
----
-
-## 💡 About the Project
-
-Writing a good email isn't always easy. Finding the right words, maintaining a professional tone, and making sure your message is clear can take more time than expected.
-
-**MailMate** is an AI-powered email assistant designed to simplify this process.
-
-It uses Google's Gemini AI to transform rough email drafts into polished messages and help users compose appropriate replies.
-
-The goal is simple: spend less time worrying about how to write an email and more time focusing on what you want to communicate.
+MailMate helps you write clear, professional, and effective emails with the assistance of AI. Whether you're polishing an existing email, replying to a message, or making your writing more concise, MailMate makes the process faster and easier.
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| 📝 Polish Email | Improve grammar, clarity, sentence structure, and professionalism. |
-| 💬 Generate Reply | Create an appropriate response to an incoming email. |
-| ✂️ Shorten Email | Make lengthy emails concise while preserving important information. |
-| 🎨 Tone Selection | Adjust the writing style to suit your communication needs. |
-| ⚡ AI Generation | Generate email content using Google's Gemini API. |
+- **Polish Email** – Improve grammar, clarity, and professionalism while preserving the original meaning.
+- **Generate Reply** – Create thoughtful and appropriate replies to incoming emails.
+- **Shorten Email** – Make lengthy emails concise without losing important information.
+- **Tone Selection** – Customize the tone of your generated emails.
+- **AI-Powered Generation** – Uses OpenRouter to generate email content.
+- **Streaming Responses** – Displays generated content as it becomes available.
 
 ## 🛠️ Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Next.js 14 | Application framework |
-| React.js | User interface |
+| Next.js 14 | React framework |
+| React 18 | User interface |
 | TypeScript | Type-safe development |
 | Tailwind CSS | Styling |
+| OpenRouter API | AI-powered email generation |
 | Node.js | JavaScript runtime |
-| Google Gemini API | AI-powered email generation |
-| Google Gen AI SDK | Gemini API integration |
 
-## 🏗️ Project Structure
-
-```text
-MailMate/
-│
-├── src/
-│   └── app/
-│       ├── api/
-│       │   └── generate/
-│       │       └── route.ts
-│       │
-│       ├── page.tsx
-│       ├── layout.tsx
-│       └── globals.css
-│
-├── public/
-│
-├── .env.local
-├── .gitignore
-├── package.json
-├── package-lock.json
-├── tailwind.config.ts
-├── tsconfig.json
-└── README.md
-```
-
-## 🚀 Getting Started
+## ⚙️ Getting Started
 
 Follow these steps to run MailMate locally.
 
@@ -72,101 +32,65 @@ Follow these steps to run MailMate locally.
 
 ```bash
 git clone https://github.com/zoharafatima/MailMate.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
 cd MailMate
 ```
 
-### 3. Install dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure the Gemini API
+### 3. Configure environment variables
 
-MailMate requires a Gemini API key.
-
-- Get an API key from [Google AI Studio](https://aistudio.google.com/apikey).
-- Create a `.env.local` file in the project root.
-- Add the following environment variable:
+Create a `.env.local` file in the project root and add your OpenRouter API key:
 
 ```env
-GEMINI_API_KEY=your_gemini_api_key
+OPENROUTER_API_KEY=your_openrouter_api_key
 ```
 
-**Important:** Never commit your API key or share your `.env.local` file publicly.
+You can obtain an API key from [OpenRouter](https://openrouter.ai/).
 
-### 5. Start the development server
+**Important:** Never share your API key or commit `.env.local` to GitHub.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser to use MailMate.
 
-You're ready to use MailMate!
+## 🔑 AI Integration
 
-## 🔄 How It Works
+MailMate uses the OpenRouter API with its `openrouter/free` model router.
 
-MailMate follows a simple request-and-response architecture:
+The free router selects from available free models, allowing MailMate to generate email content without requiring a paid model. Model availability and usage limits may vary.
 
-```text
-       User
-        |
-        v
-  MailMate Interface
-        |
-        v
-   Next.js API Route
-        |
-        v
-    Gemini API
-        |
-        v
-  AI-generated Email
-        |
-        v
-   Display Result
-```
+## 📌 Project Status
 
-The frontend sends the email content, selected action, and preferred tone to a Next.js API route.
+MailMate currently supports three core email-generation actions:
 
-The API route processes the request using Google's Gemini model and returns the generated email to the interface.
+- Polish
+- Reply
+- Shorten
 
-## 🗺️ Development Roadmap
+The AI integration is functional, and all three actions have been tested successfully.
 
-MailMate is an actively developing project.
+## 🚀 Future Improvements
 
-- [x] Initial application setup
-- [x] Email polishing
-- [x] AI-generated replies
-- [x] Email shortening
-- [x] Tone selection
-- [x] Gemini API integration
-- [ ] Reliable streaming responses
-- [ ] Improved error handling and retry mechanisms
-- [ ] Copy-to-clipboard functionality
-- [ ] Chrome extension integration
-- [ ] Gmail integration
-
-## 🔮 Vision
-
-MailMate aims to become a convenient AI writing companion that makes professional email communication easier and more accessible.
-
-The long-term vision is to bring intelligent email assistance closer to where people actually write and manage their emails.
+- Improve the user experience and interface.
+- Add email templates for common situations.
+- Introduce additional writing styles and customization options.
+- Improve error handling and loading states.
+- Explore additional productivity features.
 
 ## 👩‍💻 Author
 
 **Zohara Fathima**
 
-Computer Science Student | Developer
-
-[GitHub](https://github.com/zoharafatima)
+GitHub: [@zoharafatima](https://github.com/zoharafatima)
 
 ---
 
-*Built with curiosity, code, and a little help from AI. 💜*
+*MailMate – Making professional communication simpler, one email at a time.*
